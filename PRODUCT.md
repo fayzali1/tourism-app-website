@@ -17,9 +17,9 @@ Hamrah replaces picking a driver at the airport on blind trust: a vetted local d
 A company stands behind every driver: vetting, a fixed price, a backup vehicle, refunds and support that apply only to bookings made in the app. The business owns no vehicles and earns a service fee per booking.
 
 ## Operating Context
-- Booking happens in the app: arrival date, flight, package, vehicle, name, WhatsApp number, guests; a 10% deposit by JazzCash, Easypaisa or bank transfer, checked by hand; the rest in cash to the driver (half at pickup, half on the last day; short trips in full at pickup), with a receipt in the app.
+- Booking happens in the app: driver (each has one vehicle type), start date, number of days (1 to 30), name, WhatsApp number, guests; a 10% deposit by JazzCash, Easypaisa or bank transfer, checked by hand; the rest in cash to the driver (half at pickup, half on the last day; 1-day trips in full at pickup), with a receipt in the app.
 - The driver meets the guest in the Skardu Airport arrivals hall with a name board. Chat is in the app and monitored; support is on WhatsApp only.
-- Packages: Airport to hotel, Shigar day trip, Skardu and Khaplu tour (3 days), Full Skardu tour (5 days), Deosai day trip (June to September). Vehicles: Car (3 guests), Prado or jeep (5), Van (10). Currency PKR.
+- No fixed trips: guests go where they like. Price is the vehicle's daily rate times the days; the guest pays for fuel. Pickup at Skardu Airport or a Skardu hotel. Vehicles: Car (3 guests), Prado or jeep (5), Van (10). Currency PKR.
 - Peak season April to October. Launch planned late December 2026 or mid-January 2027.
 
 ## Capabilities and Constraints
@@ -35,7 +35,7 @@ A company stands behind every driver: vetting, a fixed price, a backup vehicle, 
 
 ## Evidence on Hand
 - No real photos, testimonials, ratings or trip counts yet. Imagery: licensed stock photos of Skardu and Baltistan for now, labelled so the owner can replace them with their own. Never invent testimonials, ratings, trip counts, customers or prices.
-- Car prices are the brief's worked example (PKR 11,000 per day, PKR 3,500 transfer).
+- Car prices are the brief's worked example (PKR 11,000 per day).
 
 ## Product Principles
 1. Trust is the product: the guarantee, the fixed price and the accountable company are visible everywhere.

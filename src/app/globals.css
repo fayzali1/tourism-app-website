@@ -323,9 +323,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 /* section intros */
 .intro { display: flex; flex-direction: column; gap: 18px; max-width: 720px; margin-bottom: 56px; }
-.intro--row { max-width: none; flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.intro--row > div { display: flex; flex-direction: column; gap: 18px; max-width: 680px; }
-@media (max-width: 860px) { .intro--row { flex-direction: column; align-items: flex-start; } }
 
 /* ---------- phone mockup (the app's Home screen, drawn in HTML) ---------- */
 .phone { width: 340px; flex-shrink: 0; padding: 12px; border-radius: 52px; background: #1b1f2a; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7); }
@@ -357,9 +354,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .screen__opt.is-on { background: #1d2f62; box-shadow: inset 0 0 0 1.5px var(--accent); }
 .screen__radio { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--text-2); flex-shrink: 0; }
 .is-on .screen__radio { border: 4px solid var(--accent); }
-.screen__chips { display: flex; gap: 6px; }
-.screen__chips span { flex: 1; text-align: center; padding: 9px 0; border-radius: 999px; background: var(--card); font-weight: 600; font-size: 11px; }
-.screen__chips .is-on { background: var(--accent); color: var(--bg); }
 .screen__total { margin-top: auto; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; padding: 14px 14px 14px 16px; border-radius: 22px; background: var(--card); }
 .screen__price { font: 600 18px/1.2 var(--font-display), sans-serif; font-variant-numeric: tabular-nums; }
 .screen__hero { padding: 20px 16px; border-radius: 22px; display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; }
@@ -380,31 +374,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .feature { display: flex; gap: 16px; }
 .feature h3 { font: 600 17px/1.4 var(--font-body), sans-serif; }
 .feature p { font-size: 15px; color: var(--text-2); }
-.pkg { display: flex; flex-direction: column; gap: 10px; padding: 24px; height: 100%; }
-.pkg__price { margin-top: auto; padding-top: 12px; font-weight: 700; font-size: 17px; }
-.pkg-lg { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 14px; padding: 32px; height: 100%; }
-.pkg-lg__art { position: relative; height: 200px; margin: -32px -32px 8px; overflow: hidden; }
-.pkg-lg__art .trip-art { z-index: 0; }
-.pkg-lg__art .trip-art__route { top: 2%; height: 92%; }
-.pkg-lg__art .trip-art__line { stroke-width: 4; }
-.pkg-lg__art .trip-art .scene__layer--front .scene__ridge { fill: var(--surface); height: 30%; }
-.pkg-lg__art .scene__glow { bottom: 0; }
-.pkg-lg__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.tag { display: inline-block; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent-fill) 18%, transparent); color: var(--accent); font-weight: 600; font-size: 12px; }
-.pkg-lg__foot { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-.table-wrap { overflow-x: auto; padding: 8px; }
-.table { width: 100%; border-collapse: collapse; }
-.table--wide { min-width: 520px; } /* four columns scroll sideways on phones; three fit */
-@media (max-width: 520px) { .table th, .table td { padding-left: 16px; padding-right: 16px; } }
-.table th { text-align: left; font: 700 12px/1.2 var(--font-body), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); padding: 16px 24px; }
-.table td { padding: 18px 24px; border-top: 1px solid var(--hairline); font-weight: 500; }
-.table td:first-child { font-weight: 600; }
 .tbd { color: var(--accent); font-weight: 600; }
-.money-lines { display: flex; flex-direction: column; gap: 14px; }
-.money-lines div { display: flex; justify-content: space-between; gap: 16px; font-size: 15px; }
-.money-lines div span:first-child { color: var(--text-2); }
-.money-lines div span:last-child { font-weight: 600; white-space: nowrap; }
-.money-lines .total span { color: var(--text); font-weight: 700; }
 
 /* ---------- FAQ (native details: works without JavaScript) ---------- */
 .faq { display: flex; flex-direction: column; gap: 12px; }
@@ -477,7 +447,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .trips__lead { grid-column: span 2; grid-row: span 2; }
 .trip {
   position: relative; isolation: isolate; overflow: hidden; height: 100%; min-height: 320px;
-  display: flex; flex-direction: column; justify-content: space-between;
+  display: flex; flex-direction: column; justify-content: flex-end;
   border-radius: var(--radius); background: var(--card);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 60px -30px rgba(3, 8, 20, 0.85);
   transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
@@ -491,22 +461,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .trip-art__line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } /* no non-scaling stroke: it breaks pathLength, which the draw-in relies on */
 .trip-art__stop { fill: var(--bg); stroke: var(--text); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .trip-art__stop--end { fill: var(--accent); stroke: #e6efff; }
-.trip__top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; padding: 24px 24px 0; }
-.trip__len { display: flex; align-items: baseline; gap: 8px; }
-.trip__len b { font: 600 72px/0.8 var(--font-display), sans-serif; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
-.trip__len span { font-size: 15px; font-weight: 600; color: var(--text-2); }
-.trip__len .icon { align-self: center; color: var(--text); }
-.trip__go { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition: transform 300ms var(--ease-out), background-color 300ms ease, color 300ms ease; }
 .trip__body { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 56px 24px 24px; background: linear-gradient(180deg, transparent, rgba(8, 16, 38, 0.88) 55%); }
 .trip__note { padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--bg); background: var(--accent); }
 .trip__title { font-size: 24px; line-height: 1.15; letter-spacing: -0.025em; }
 .trip__summary { color: var(--text-2); max-width: 44ch; }
-.trip__price { margin-top: 8px; display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; }
-.trip__price b { padding: 9px 16px; border-radius: 999px; white-space: nowrap; font-size: 15px; font-variant-numeric: tabular-nums; background: rgba(255, 255, 255, 0.12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-.trip__price span { font-size: 13px; color: var(--text-2); }
-.trip--lead .trip__top { padding: 40px 40px 0; }
-.trip--lead .trip__len b { font-size: clamp(96px, 11vw, 168px); }
-.trip--lead .trip__len span { font-size: 20px; }
 .trip--lead .trip__body { padding: 96px 40px 40px; gap: 14px; }
 .trip--lead .trip__title { font-size: clamp(34px, 3.8vw, 52px); line-height: 1.02; letter-spacing: -0.04em; }
 .trip--lead .trip-art__route { top: 24%; height: 44%; }
@@ -515,14 +473,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .trip:hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(169, 200, 255, 0.45), 0 40px 70px -30px rgba(3, 8, 20, 0.9); }
   .trip:hover .trip-art { transform: scale(1.04); }
   .trip:hover .scene__glow { opacity: 1; transform: scale(1.1); }
-  .trip:hover .trip__go { transform: rotate(-45deg); background-color: var(--accent); color: var(--bg); }
 }
 @media (max-width: 1100px) { .trips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .trips { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
   .trips__lead { grid-column: auto; grid-row: auto; }
   .trip--lead { min-height: 520px; }
-  .trip--lead .trip__top { padding: 28px 28px 0; }
   .trip--lead .trip__body { padding: 72px 28px 28px; }
 }
 
@@ -533,7 +489,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .trip-art__line { stroke-dasharray: 1; animation: route linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   .trip-art__stop { transform-box: fill-box; transform-origin: center; animation: stop-in linear both; animation-timeline: view(); animation-range: entry 60% entry 100%; }
 }
-@media (prefers-reduced-motion: reduce) { .trip-art__line, .trip-art__stop { animation: none; } .trip, .trip-art, .trip__go, .trip-art .scene__glow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .trip-art__line, .trip-art__stop { animation: none; } .trip, .trip-art, .trip-art .scene__glow { transition: none; } }
 
 /* ---------- the driver standard, as a credential ---------- */
 .credential { padding: 40px; display: flex; flex-direction: column; gap: 28px; }

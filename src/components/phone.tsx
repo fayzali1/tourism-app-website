@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import { Icon, LogoMark, Ridges } from '@/components/ui';
-import { PACKAGES, carPrice, formatPKR } from '@/content/site';
+import { CAR_PER_DAY, formatPKR } from '@/content/site';
 
 /*
  * App screens drawn in HTML so they stay crisp at any size. They show the product, so they are
@@ -32,8 +32,8 @@ export function HomeScreen() {
       <div className="phone__card glass">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <p className="phone__title">Full Skardu tour</p>
-            <p className="muted" style={{ fontSize: 12 }}>Sat 16 Jan · with Ali Hassan</p>
+            <p className="phone__title">{DAYS} days with Ali Hassan</p>
+            <p className="muted" style={{ fontSize: 12 }}>From Sat 16 Jan · Car</p>
             <p style={{ fontSize: 11, fontWeight: 600, color: 'var(--accent)' }}>2 new messages from Ali</p>
           </div>
           <span style={{ transform: 'rotate(-90deg)', color: 'var(--text-2)' }}><Icon name="chevron" size={18} /></span>
@@ -47,18 +47,10 @@ export function HomeScreen() {
         <span className="screen__pill">Book</span>
       </div>
       <div className="rel" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginTop: 4 }}>
-        <p className="screen__h">Explore packages</p>
+        <p className="screen__h">Drivers</p>
         <p style={{ fontSize: 11, fontWeight: 600 }}>See all</p>
       </div>
-      <div className="rel" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-        {[['Transfer', 'Airport to hotel', 'PKR 3,500'], ['1 day', 'Shigar day trip', 'PKR 11,000']].map(([l, t, p]) => (
-          <div key={t} className="card" style={{ padding: 12, borderRadius: 16, display: 'flex', flexDirection: 'column', gap: 6, minHeight: 112 }}>
-            <span className="label" style={{ fontSize: 9 }}>{l}</span>
-            <p style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 13, lineHeight: 1.25 }}>{t}</p>
-            <p className="muted" style={{ fontSize: 10.5, fontWeight: 600, marginTop: 'auto' }}>From {p}</p>
-          </div>
-        ))}
-      </div>
+      <Driver sub={`Car · ${formatPKR(CAR_PER_DAY)} per day`} />
       <Dock active={0} />
     </div>
   );
@@ -73,8 +65,9 @@ function Dock({ active }: { active: number }) {
   );
 }
 
-const TOUR = PACKAGES.find((p) => p.slug === 'full-skardu')!;
-const TOTAL = carPrice(TOUR);
+// sample booking: a car for five days
+const DAYS = 5;
+const TOTAL = CAR_PER_DAY * DAYS;
 const DEPOSIT = TOTAL * 0.1;
 const HALF = (TOTAL - DEPOSIT) / 2;
 
@@ -87,28 +80,32 @@ function Top({ title, back = true }: { title: string; back?: boolean }) {
   );
 }
 
-/** Step 1: choose a trip and a vehicle. */
+/** The sample driver's card. */
+function Driver({ sub, children }: { sub: string; children?: ReactNode }) {
+  return (
+    <div className="phone__card glass" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+      <span className="screen__avatar">AH</span>
+      <div style={{ flex: 1 }}>
+        <p style={{ fontSize: 14, fontWeight: 600 }}>Ali Hassan</p>
+        <p className="muted" style={{ fontSize: 11 }}>{sub}</p>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+/** Step 1: pick a driver, a start date and the number of days. */
 export function TripScreen() {
   return (
     <div className="screen">
-      <Top title="Book a trip" />
-      <div className="screen__field glass"><span className="muted">Arriving</span><b>Sat 16 Jan · PK 451</b></div>
-      <p className="screen__sub">Trip</p>
-      <div className="screen__list">
-        {PACKAGES.slice(1, 4).map((p) => (
-          <div key={p.slug} className={`screen__opt${p.slug === 'full-skardu' ? ' is-on' : ''}`}>
-            <span className="screen__radio" />
-            <span style={{ flex: 1 }}>{p.title}</span>
-            <span className="muted">{p.label}</span>
-          </div>
-        ))}
-      </div>
-      <p className="screen__sub">Vehicle</p>
-      <div className="screen__chips">
-        <span className="is-on">Car · 3</span><span>Prado · 5</span><span>Van · 10</span>
-      </div>
+      <Top title="Book a driver" />
+      <p className="screen__sub">Driver</p>
+      <Driver sub="Car · 3 guests" />
+      <div className="screen__field glass"><span className="muted">Start date</span><b>Sat 16 Jan</b></div>
+      <div className="screen__field glass"><span className="muted">Days</span><b>{DAYS}</b></div>
+      <div className="screen__field glass"><span className="muted">Pickup</span><b>Skardu Airport</b></div>
       <div className="screen__total">
-        <div><p className="muted" style={{ fontSize: 11 }}>Fixed price</p><p className="screen__price">{formatPKR(TOTAL)}</p></div>
+        <div><p className="muted" style={{ fontSize: 11 }}>{DAYS} days × {formatPKR(CAR_PER_DAY)}</p><p className="screen__price">{formatPKR(TOTAL)}</p></div>
         <span className="screen__pill">Continue</span>
       </div>
     </div>
@@ -143,14 +140,7 @@ export function ArrivalScreen() {
     <div className="screen">
       <Top title="Your driver is here" back={false} />
       <div className="screen__board"><span>AYESHA KHAN</span><small>Hamrah</small></div>
-      <div className="phone__card glass" style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-        <span className="screen__avatar">AH</span>
-        <div style={{ flex: 1 }}>
-          <p style={{ fontSize: 14, fontWeight: 600 }}>Ali Hassan</p>
-          <p className="muted" style={{ fontSize: 11 }}>Verified · English and Urdu</p>
-        </div>
-        <span className="screen__icon glass"><Icon name="chat" size={16} /></span>
-      </div>
+      <Driver sub="Verified · English and Urdu"><span className="screen__icon glass"><Icon name="chat" size={16} /></span></Driver>
       <div className="screen__field glass"><span className="muted">Arrivals hall</span><b>Skardu Airport</b></div>
       <div className="screen__total">
         <div><p className="muted" style={{ fontSize: 11 }}>Cash at pickup</p><p className="screen__price">{formatPKR(HALF)}</p></div>
@@ -161,4 +151,4 @@ export function ArrivalScreen() {
 }
 
 export const STEP_SCREENS = [TripScreen, DepositScreen, ArrivalScreen];
-export const SAMPLE = { tour: TOUR, total: TOTAL, deposit: DEPOSIT, half: HALF };
+export const SAMPLE = { days: DAYS, total: TOTAL, deposit: DEPOSIT, half: HALF };

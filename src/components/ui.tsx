@@ -2,11 +2,8 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { ICON_PATHS } from '@/components/icon-paths';
-import { Scene, TripArt } from '@/components/scene';
-import {
-  SITE, VEHICLES, carPrice, formatPKR, isTbd, priceFor, unitLabel,
-  type Feature, type IconName, type Package, type Step, type Tbd,
-} from '@/content/site';
+import { Scene } from '@/components/scene';
+import { SITE, formatPKR, isTbd, type Feature, type IconName, type Step, type Tbd } from '@/content/site';
 
 /** Material Symbols icon. Decorative by default; pass `label` when it carries meaning on its own. */
 export function Icon({ name, size = 24, color = 'currentColor', label }: { name: IconName; size?: number; color?: string; label?: string }) {
@@ -167,76 +164,6 @@ export function Features({ items }: { items: Feature[] }) {
   );
 }
 
-/** Small package card for the homepage row. */
-export function PackageCard({ p }: { p: Package }) {
-  return (
-    <Link href={`/packages/${p.slug}/`} className="card pkg">
-      <span className="label">{p.label}</span>
-      <h3 style={{ fontSize: 20, lineHeight: 1.3 }}>{p.title}</h3>
-      <p className="pkg__price">From {formatPKR(carPrice(p))}</p>
-      <p className="muted small">Car, {unitLabel(p)}</p>
-    </Link>
-  );
-}
-
-/** Large package card for the Packages page. */
-export function PackageCardLarge({ p }: { p: Package }) {
-  return (
-    <article className="card pkg-lg">
-      <div className="pkg-lg__art"><TripArt slug={p.slug} fit="meet" /></div>
-      <div className="pkg-lg__top">
-        <span className="label">{p.summerOnly ? `${p.label} · Summer only` : p.label}</span>
-        {p.tag ? <span className="tag">{p.tag}</span> : null}
-      </div>
-      <h3 style={{ fontSize: 28, lineHeight: 1.2, letterSpacing: '-0.02em' }}>{p.title}</h3>
-      <p className="muted">{p.summary}</p>
-      <div className="pkg-lg__foot">
-        <div>
-          <p style={{ fontWeight: 700, fontSize: 20 }}>From {formatPKR(carPrice(p))}</p>
-          <p className="muted small">Car, {unitLabel(p)}</p>
-        </div>
-        <TextLink href={`/packages/${p.slug}/`}>See details</TextLink>
-      </div>
-    </article>
-  );
-}
-
-/** Prices by vehicle; with `pkg`, prices for that trip. */
-export function PriceTable({ pkg }: { pkg?: Package }) {
-  return (
-    <div className="glass table-wrap">
-      <table className={pkg ? 'table' : 'table table--wide'}>
-        <thead>
-          <tr>
-            <th scope="col">Vehicle</th>
-            <th scope="col">Seats</th>
-            {pkg ? <th scope="col">{pkg.transfer ? 'Transfer' : pkg.days === 1 ? '1 day' : `${pkg.days} days`}</th> : (
-              <>
-                <th scope="col">Per day</th>
-                <th scope="col">Airport transfer</th>
-              </>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {VEHICLES.map((v) => (
-            <tr key={v.id}>
-              <td>{v.name}</td>
-              <td>Up to {v.seats}</td>
-              {pkg ? <td><Value v={priceFor(pkg, v)} /></td> : (
-                <>
-                  <td><Value v={v.perDay} /></td>
-                  <td><Value v={v.transfer} /></td>
-                </>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 /** Big title over the Karakoram ridges: the inner pages' version of the hero. */
 export function PageHeader({ title, lead, children }: { title: string; lead?: string; children?: ReactNode }) {
   return (
@@ -253,7 +180,7 @@ export function PageHeader({ title, lead, children }: { title: string; lead?: st
   );
 }
 
-export function CtaPanel({ title = 'Your Skardu trip starts in the app', lead = 'Pick your trip, pay the deposit and chat with your driver before you fly.', children }: { title?: string; lead?: string; children?: ReactNode }) {
+export function CtaPanel({ title = 'Your Skardu trip starts in the app', lead = 'Pick your driver and your days, pay the deposit and chat with your driver before you fly.', children }: { title?: string; lead?: string; children?: ReactNode }) {
   return (
     // id="get-the-app": every page's "Get the app" button scrolls here
     <section id="get-the-app" className="cta" aria-labelledby="cta-title">

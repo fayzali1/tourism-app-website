@@ -6,7 +6,7 @@ import { HomeScreen, PhoneFrame, SAMPLE } from '@/components/phone';
 import { FrontRidge, Scene } from '@/components/scene';
 import { TripCard } from '@/components/trip-card';
 import { CheckList, CtaPanel, Icon, StoreButtons, TextLink, Value } from '@/components/ui';
-import { GUARANTEES, HOME_FAQ, HOW_IT_WORKS, PACKAGES, SITE, STANDARDS, formatPKR } from '@/content/site';
+import { CAR_PER_DAY, GUARANTEES, HOME_FAQ, HOW_IT_WORKS, PLACES, SITE, STANDARDS, formatPKR } from '@/content/site';
 
 const TRUST = [
   { icon: 'shield', text: 'Verified local drivers', sub: 'Licence, papers and a test drive with our team' },
@@ -22,15 +22,12 @@ const STEP_DETAILS = [
   ['Your name on a board', 'Cash to your driver', 'Receipt in the app'],
 ];
 
-// the most complete trip leads the grid
-const ORDERED = [...PACKAGES].sort((a, b) => (a.slug === 'full-skardu' ? -1 : b.slug === 'full-skardu' ? 1 : 0));
-
 const HEADLINE = 'Your driver is waiting at Skardu arrivals.';
 const i = (n: number) => ({ '--i': n }) as CSSProperties;
 
 const PAY = [
   { when: 'When you book', what: '10% deposit', how: 'JazzCash, Easypaisa or bank transfer. Our team checks it by hand.', amount: SAMPLE.deposit },
-  { when: 'At pickup', what: 'Half the rest, in cash', how: 'Day trips and transfers are paid in full at pickup.', amount: SAMPLE.half },
+  { when: 'At pickup', what: 'Half the rest, in cash', how: 'A 1-day trip is paid in full at pickup.', amount: SAMPLE.half },
   { when: 'On the last day', what: 'The other half, in cash', how: 'Your driver confirms it and you get a receipt in the app.', amount: SAMPLE.half },
 ];
 
@@ -72,17 +69,14 @@ export default function HomePage() {
         <HowItWorks steps={HOW_IT_WORKS} details={STEP_DETAILS} />
       </section>
 
-      {/* ---------- packages ---------- */}
+      {/* ---------- places: ideas only, guests go where they like ---------- */}
       <section className="container section" aria-labelledby="trips-title">
-        <div className="intro intro--row">
-          <div>
-            <h2 id="trips-title" className="h2">Trips from Skardu Airport</h2>
-            <p className="lead">Fixed prices for a car with a driver. The app shows every price before you pay.</p>
-          </div>
-          <TextLink href="/packages/">All packages</TextLink>
+        <div className="intro">
+          <h2 id="trips-title" className="h2">Places you can go</h2>
+          <p className="lead">Some ideas for your days. You choose where to go, and your driver takes you there.</p>
         </div>
         <ul className="trips">
-          {ORDERED.map((p, n) => (
+          {PLACES.map((p, n) => (
             <li key={p.slug} className={n === 0 ? 'trips__lead' : undefined}><TripCard p={p} lead={n === 0} /></li>
           ))}
         </ul>
@@ -118,7 +112,7 @@ export default function HomePage() {
       <section className="container section" aria-labelledby="money-title">
         <div className="intro">
           <h2 id="money-title" className="h2">Clear about money</h2>
-          <p className="lead">You always know what you pay, to whom and when. Here is the {SAMPLE.tour.title.toLowerCase()} by car.</p>
+          <p className="lead">You always know what you pay, to whom and when. Here are {SAMPLE.days} days by car, at {formatPKR(CAR_PER_DAY)} per day.</p>
         </div>
         <ol className="pay">
           {PAY.map((s) => (
@@ -133,7 +127,7 @@ export default function HomePage() {
         </ol>
         <div className="pay__foot">
           <p><span className="muted">Total, fixed before you book</span> <b>{formatPKR(SAMPLE.total)}</b></p>
-          <p className="muted small">Flight cancelled: move to the new date or get your deposit back in full. Cancel within 48 hours of pickup and the deposit is not refunded.</p>
+          <p className="muted small">You pay for fuel. Flight cancelled: move to the new date or get your deposit back in full. Cancel within 48 hours of pickup and the deposit is not refunded.</p>
         </div>
       </section>
 

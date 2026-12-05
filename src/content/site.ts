@@ -19,13 +19,11 @@ export const SITE = {
 
 export const NAV = [
   { href: '/#how-it-works', label: 'How it works' },
-  { href: '/packages/', label: 'Packages' },
   { href: '/drivers/', label: 'Our drivers' },
   { href: '/help/', label: 'Help' },
 ];
 
 export const FOOTER_LINKS = [
-  { href: '/packages/', label: 'Packages' },
   { href: '/drivers/', label: 'Our drivers' },
   { href: '/help/', label: 'Help' },
   { href: '/terms/', label: 'Terms and refunds' },
@@ -33,38 +31,20 @@ export const FOOTER_LINKS = [
   { href: '/privacy/', label: 'Privacy' },
 ];
 
-export type Vehicle = { id: string; name: string; seats: number; perDay: number | Tbd; transfer: number | Tbd; icon: IconName };
-export const VEHICLES: Vehicle[] = [
-  { id: 'car', name: 'Car', seats: 3, perDay: 11000, transfer: 3500, icon: 'car' },
-  { id: 'prado', name: 'Prado or jeep', seats: 5, perDay: TBD('Price to be set'), transfer: TBD('Price to be set'), icon: 'suv' },
-  { id: 'van', name: 'Van', seats: 10, perDay: TBD('Price to be set'), transfer: TBD('Price to be set'), icon: 'van' },
+/** Price per day for a car with its driver (the only vehicle with a confirmed price). Fuel is extra. */
+export const CAR_PER_DAY = 11000;
+
+/** Places guests often visit. Ideas only: guests go where they like, so there are no days or prices here. */
+export type Place = { slug: string; title: string; summary: string; note?: string };
+export const PLACES: Place[] = [
+  { slug: 'skardu', title: 'Skardu valley', summary: 'Your trip starts here. Plan the stops with your driver and stop where you like.' },
+  { slug: 'shigar', title: 'Shigar', summary: 'Shigar Fort, the cold desert and Blind Lake.' },
+  { slug: 'khaplu', title: 'Khaplu', summary: 'The Khaplu palace. Stop where you like on the way.' },
+  { slug: 'deosai', title: 'Deosai', note: 'June to September', summary: 'The Deosai plains and Sheosar Lake.' },
+  { slug: 'own-route', title: 'Your own route', summary: 'Go where you like. Plan each day with your driver.' },
 ];
 
-export type Package = { slug: string; label: string; title: string; summary: string; days: number; transfer?: boolean; summerOnly?: boolean; tag?: string; stops?: string };
-export const PACKAGES: Package[] = [
-  { slug: 'airport-hotel', label: 'Transfer', title: 'Airport to hotel', days: 1, transfer: true, summary: 'Your driver meets you at arrivals and takes you to your hotel in Skardu.' },
-  { slug: 'shigar', label: '1 day', title: 'Shigar day trip', days: 1, summary: 'Shigar Fort, the cold desert and Blind Lake, back in Skardu by evening.', stops: 'Shigar Fort, the cold desert and Blind Lake.' },
-  { slug: 'skardu-khaplu', label: '3 days', title: 'Skardu and Khaplu tour', days: 3, summary: 'Skardu valley, Shigar and the Khaplu palace, with time to stop where you like.', stops: 'Skardu valley, Shigar and the Khaplu palace.' },
-  { slug: 'full-skardu', label: '5 days', title: 'Full Skardu tour', days: 5, tag: 'Most complete', summary: 'Your own driver and vehicle for five days around Skardu. Plan the stops with your driver; the price stays fixed.', stops: 'Popular stops include Shigar Fort, the cold desert, Blind Lake and the Khaplu palace. Deosai opens in summer.' },
-  { slug: 'deosai', label: '1 day', title: 'Deosai day trip', days: 1, summerOnly: true, summary: 'The Deosai plains and Sheosar Lake. Open in summer only, June to September.', stops: 'The Deosai plains and Sheosar Lake.' },
-];
-
-/** Price of a package by car (the only vehicle with a confirmed price). */
-export const carPrice = (p: Package) => (p.transfer ? 3500 : 11000 * p.days);
-export const priceFor = (p: Package, v: Vehicle): number | Tbd => {
-  const unit = p.transfer ? v.transfer : v.perDay;
-  return isTbd(unit) ? unit : p.transfer ? unit : unit * p.days;
-};
-export const unitLabel = (p: Package) => (p.transfer ? 'per transfer' : p.days === 1 ? 'for the day' : `for ${p.days} days`);
 export const formatPKR = (n: number) => `PKR ${n.toLocaleString('en-US')}`;
-
-export const INCLUDED = [
-  'Verified driver, 8+ years, English and Urdu',
-  'Clean, checked vehicle and a backup if needed',
-  'Flexible stops along the way',
-  'Driver pays for his own food and stay',
-  'On-time pickup at arrivals with your name board',
-];
 
 export const STANDARDS = [
   'Has driven for 8 years or more',
@@ -77,7 +57,7 @@ export const STANDARDS = [
 ];
 
 export const HOW_IT_WORKS: Step[] = [
-  { icon: 'map', title: 'Pick a trip and a vehicle', body: 'Airport transfers, day trips or a full tour of Baltistan. The price is fixed before you book.' },
+  { icon: 'map', title: 'Pick a driver and your days', body: 'Each driver has one vehicle and a price per day. Choose a start date and 1 to 30 days, and go where you like. You pay for fuel.' },
   { icon: 'wallet', title: 'Pay a 10% deposit', body: 'Send it by JazzCash, Easypaisa or bank transfer. Our team checks it and confirms your dates.' },
   { icon: 'landing', title: 'Meet your driver at arrivals', body: 'Your verified driver waits at Skardu Airport with your name. You pay the rest in cash, with a receipt.' },
 ];
@@ -89,12 +69,6 @@ export const GUARANTEES: Feature[] = [
   { icon: 'chat', title: 'Monitored chat and WhatsApp support', body: 'Talk to your driver in the app. Our team can step in at any time.' },
 ];
 
-export const MONEY: { icon: IconName; title: string; lines: string[] }[] = [
-  { icon: 'wallet', title: 'A 10% deposit to book', lines: ['JazzCash, Easypaisa or bank transfer', 'Our team checks every deposit by hand', 'Your dates are held while we check'] },
-  { icon: 'cash', title: 'The rest in cash to your driver', lines: ['Half at pickup, half on the last day', 'Day trips and transfers: all at pickup', 'You get a receipt in the app each time'] },
-  { icon: 'refund', title: 'If plans change', lines: ['Flight cancelled: new date or a full refund', 'Cancel within 48 hours of pickup: the deposit is not refunded', 'Add extra days in the app, with the same driver'] },
-];
-
 export type QA = { q: string; a: string };
 export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
   { title: 'Booking', items: [
@@ -104,7 +78,7 @@ export const FAQ_GROUPS: { title: string; items: QA[] }[] = [
   ] },
   { title: 'Payments', items: [
     { q: 'How do I pay the deposit?', a: 'Send 10% by JazzCash, Easypaisa or bank transfer, then share the transaction ID or a screenshot in the app. Our team checks it by hand.' },
-    { q: 'How do I pay the rest?', a: 'In cash to your driver: half at pickup and half on the last day. Day trips and transfers are paid in full at pickup. You get a receipt in the app each time.' },
+    { q: 'How do I pay the rest?', a: 'In cash to your driver: half at pickup and half on the last day. A 1-day trip is paid in full at pickup. You get a receipt in the app each time.' },
   ] },
   { title: 'At the airport', items: [
     { q: 'How do I find my driver?', a: 'Your driver waits in the Skardu Airport arrivals hall with your name on a board. Before you fly, the app shows their name, photo and number plate.' },
@@ -126,9 +100,9 @@ export const HOME_FAQ: QA[] = [
 
 export type TermsSection = { id: string; title: string; paragraphs: (string | Tbd)[] };
 export const TERMS: TermsSection[] = [
-  { id: 'booking', title: 'Booking', paragraphs: ['You book in the Hamrah app. Pick your arrival date, flight, trip and vehicle, then enter your name, WhatsApp number and the number of guests.', 'After our team confirms your deposit, a driver accepts your trip and the app shows their name, photo and number plate.'] },
+  { id: 'booking', title: 'Booking', paragraphs: ['You book in the Hamrah app. Pick a driver, a start date and the number of days (1 to 30), then enter your name, WhatsApp number and the number of guests.', 'After our team confirms your deposit, your driver accepts your trip and the app shows their name, photo and number plate.'] },
   { id: 'deposit', title: 'Deposit', paragraphs: ['10% confirms your booking. Pay by JazzCash, Easypaisa or bank transfer and share the proof in the app. We hold your dates for 12 hours while we check it.'] },
-  { id: 'paying-the-rest', title: 'Paying the rest', paragraphs: ['Pay your driver in cash: half at pickup and half on the last day. Day trips and transfers are paid in full at pickup. Your driver confirms each payment in the app, and you get a receipt.'] },
+  { id: 'paying-the-rest', title: 'Paying the rest', paragraphs: ['Pay your driver in cash: half at pickup and half on the last day. A 1-day trip is paid in full at pickup. Your driver confirms each payment in the app, and you get a receipt.'] },
   { id: 'cancelling', title: 'Cancelling', paragraphs: ['Less than 48 hours before pickup, the deposit is not refunded.', TBD('Refund for cancelling more than 48 hours before pickup: to be confirmed')] },
   { id: 'flight-cancelled', title: 'Flight cancelled', paragraphs: ['Your booking moves to your new date, or we refund your deposit in full.'] },
   { id: 'extra-days', title: 'Extra days', paragraphs: ['Add extra days in the app, with the same driver and vehicle. Days arranged outside the app are not covered by our guarantees.'] },

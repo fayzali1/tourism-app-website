@@ -5,8 +5,8 @@
 
 export type Tone = 'dawn' | 'day' | 'dusk' | 'gold' | 'night';
 
-/** Each trip has its own time of day. */
-export const TRIP_TONES: Record<string, Tone> = { 'full-skardu': 'gold', 'airport-hotel': 'dawn', shigar: 'day', 'skardu-khaplu': 'dusk', deosai: 'night' };
+/** Each place has its own time of day. */
+const TRIP_TONES: Record<string, Tone> = { skardu: 'gold', shigar: 'day', khaplu: 'dusk', deosai: 'night', 'own-route': 'dawn' };
 
 const FAR = 'M0 115 L148 92 L288 102 L443 55 L554 77 L724 6 L857 46 L967 34 L1108 71 L1248 52 L1440 83 V340 H0Z';
 const MID = 'M0 162 L222 136 L384 148 L591 117 L775 145 L923 129 L1108 153 L1292 137 L1440 147 V340 H0Z';
@@ -59,27 +59,25 @@ export function FrontRidge() {
 }
 
 /*
- * Each trip's route drawn in gold over its own sky. More stops means a longer trip, so the cards
- * read as a set: a single hop for the transfer, a loop for a day trip, a chain of stops for a tour.
+ * Each place's route drawn in gold over its own sky, so the cards read as a set.
  * Coordinates are a 400 x 300 sketch, not a map.
  */
 type Route = { d: string; stops: [number, number][] };
 const ROUTES: Record<string, Route> = {
-  'airport-hotel': { d: 'M48 176 C 130 60, 250 60, 340 128', stops: [[48, 176], [340, 128]] },
+  'own-route': { d: 'M48 176 C 130 60, 250 60, 340 128', stops: [[48, 176], [340, 128]] },
   shigar: { d: 'M60 182 C 120 96, 250 70, 322 108 C 280 166, 170 196, 60 182', stops: [[60, 182], [322, 108]] },
-  'skardu-khaplu': { d: 'M44 184 C 96 120, 140 104, 172 112 C 230 126, 270 160, 352 120', stops: [[44, 184], [172, 112], [352, 120]] },
-  'full-skardu': { d: 'M36 196 C 70 150, 90 128, 112 126 C 150 124, 160 166, 196 160 C 236 154, 240 86, 276 82 C 316 78, 330 120, 360 128', stops: [[36, 196], [112, 126], [196, 160], [276, 82], [360, 128]] },
+  khaplu: { d: 'M44 184 C 96 120, 140 104, 172 112 C 230 126, 270 160, 352 120', stops: [[44, 184], [172, 112], [352, 120]] },
+  skardu: { d: 'M36 196 C 70 150, 90 128, 112 126 C 150 124, 160 166, 196 160 C 236 154, 240 86, 276 82 C 316 78, 330 120, 360 128', stops: [[36, 196], [112, 126], [196, 160], [276, 82], [360, 128]] },
   deosai: { d: 'M56 196 L 104 170 L 82 150 L 140 130 L 116 112 L 176 98 C 230 92, 290 96, 348 94', stops: [[56, 196], [348, 94]] },
 };
 
-/** `fit="meet"` keeps the whole route visible in wide, short frames. */
-export function TripArt({ slug, fit = 'slice' }: { slug: string; fit?: 'slice' | 'meet' }) {
+export function TripArt({ slug }: { slug: string }) {
   const r = ROUTES[slug];
   return (
     <div className="trip-art" aria-hidden>
       <Scene tone={TRIP_TONES[slug] ?? 'dawn'} stars={slug === 'deosai'} />
       {r ? (
-        <svg className="trip-art__route" viewBox="0 0 400 300" preserveAspectRatio={`xMidYMid ${fit}`}>
+        <svg className="trip-art__route" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
           <path className="trip-art__line" d={r.d} pathLength={1} />
           {r.stops.map(([x, y], n) => (
             <circle key={n} className={n === r.stops.length - 1 ? 'trip-art__stop trip-art__stop--end' : 'trip-art__stop'} cx={x} cy={y} r={n === r.stops.length - 1 ? 6 : 4.5} />
